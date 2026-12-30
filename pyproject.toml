@@ -1,0 +1,23 @@
+[project]
+name = "watsapp-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pinecone>=11.1.0",
+    "langchain",
+    "langchain-community",
+    "langchain-experimental",
+    "huggingface-hub",
+    "onnxruntime",
+    "tokenizers",
+    "rank-bm25",
+    "groq",
+    "numpy",
+    "pypdf",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]

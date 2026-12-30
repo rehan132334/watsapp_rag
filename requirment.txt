@@ -1,0 +1,12 @@
+pinecone>=11.1.0
+langchain
+langchain-community
+langchain-experimental
+huggingface-hub
+onnxruntime
+tokenizers
+rank-bm25
+groq
+numpy
+pypdf
+python-dotenv

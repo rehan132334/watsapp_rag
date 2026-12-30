@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Persistent RAG memory and semantic cache
+conversation_service/data/
+conversation_service/models/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-wal

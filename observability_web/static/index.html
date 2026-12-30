@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALS RAG Observability</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">AR</span>
+        <div>
+          <strong>ALS RAG</strong>
+          <small>Observability</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="events">Event log</button>
+        <button class="nav-item" data-view="test">Test console</button>
+      </nav>
+
+      <div class="health-panel">
+        <span class="health-dot" id="health-dot"></span>
+        <div>
+          <small>Embedding model</small>
+          <strong id="health-text">Checking...</strong>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">RAG operations</p>
+          <h1 id="view-title">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <select id="session-filter" aria-label="Filter by session">
+            <option value="">All sessions</option>
+          </select>
+          <button id="refresh-button" class="icon-button" title="Refresh" aria-label="Refresh">↻</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="overview-view" class="view active">
+          <div class="metric-grid">
+            <article class="metric"><span>Requests</span><strong id="metric-events">0</strong></article>
+            <article class="metric"><span>Cache hits</span><strong id="metric-cache">0</strong></article>
+            <article class="metric"><span>PII redactions</span><strong id="metric-pii">0</strong></article>
+            <article class="metric"><span>Guardrail blocks</span><strong id="metric-blocks">0</strong></article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="panel">
+              <div class="panel-head"><h2>Recent activity</h2><span id="event-count">0 events</span></div>
+              <div id="recent-events" class="timeline"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><h2>Pipeline stages</h2><span>Counts</span></div>
+              <div id="stage-bars" class="stage-bars"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="events-view" class="view">
+          <section class="panel table-panel">
+            <div class="panel-head">
+              <h2>Execution log</h2>
+              <div class="filter-row">
+                <select id="stage-filter" aria-label="Filter stage">
+                  <option value="">All stages</option>
+                  <option value="request">Request</option>
+                  <option value="personal_information">Personal information</option>
+                  <option value="input_guardrail">Input guardrail</option>
+                  <option value="semantic_cache">Semantic cache</option>
+                  <option value="retrieval">Retrieval</option>
+                  <option value="document_gate">Document gate</option>
+                  <option value="model_gateway">Model gateway</option>
+                  <option value="output_guardrail">Output guardrail</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>Session</th><th>Stage</th><th>Status</th><th>Details</th></tr></thead>
+                <tbody id="event-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="test-view" class="view">
+          <div class="test-grid">
+            <section class="panel test-panel">
+              <div class="panel-head"><h2>Test console</h2><span id="test-model">Primary model</span></div>
+              <label for="test-session">Session</label>
+              <input id="test-session" value="dashboard-session">
+              <label for="test-question">Question</label>
+              <textarea id="test-question" rows="5" placeholder="Ask an ALS/MND question..."></textarea>
+              <button id="send-button" class="primary-button">Send question</button>
+            </section>
+
+            <section class="panel response-panel">
+              <div class="panel-head"><h2>Response</h2><span id="response-meta">No request</span></div>
+              <div id="response-answer" class="answer-body">Send a query to inspect the response and source trace.</div>
+              <div id="response-sources" class="source-list"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
