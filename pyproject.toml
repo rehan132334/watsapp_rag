@@ -10,6 +10,8 @@ dependencies = [
     "langchain-community",
     "langchain-experimental",
     "huggingface-hub",
+    "langchain-huggingface",
+    "sentence-transformers",
     "onnxruntime",
     "tokenizers",
     "rank-bm25",
@@ -17,6 +19,9 @@ dependencies = [
     "numpy",
     "pypdf",
     "python-dotenv",
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx",
 ]
 
 [project.optional-dependencies]

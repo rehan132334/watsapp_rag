@@ -74,3 +74,52 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8001/health"
 Generic health questions about symptoms, stages, progression, treatment, and related topics are interpreted within the ALS/MND scope. Clear follow-up questions can use recent ALS/MND conversation context; unrelated requests and questions explicitly about another condition remain out of scope.
 
 Persistent memory and semantic cache are stored in `conversation_service/data/` and excluded from Git.
+
+## Option 1: Run with Twilio WhatsApp Sandbox (Easiest Free Setup)
+
+1. Create a free Twilio account, open **Messaging > Try it out > Send a WhatsApp message**, and note your `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and the sandbox join code (e.g. `join <word>`).
+2. Add `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_WHATSAPP_NUMBER=whatsapp:+14155238886` to `.env`.
+3. Start the server:
+
+```powershell
+uv run uvicorn conversation_service.whatsapp_webhook:app --host 0.0.0.0 --port 8000
+```
+
+4. Expose port `8000` with `ngrok`:
+
+```powershell
+ngrok http 8000
+```
+
+5. In Twilio Console (**Messaging > Settings > WhatsApp sandbox settings**):
+   - Set **When a message comes in** to `https://<your-ngrok-domain>/twilio/webhook` (method `POST`).
+6. **Testing from different numbers / locations**:
+   - You and your senior (from any country/number) just send `join <your-sandbox-word>` to `+1 415 523 8886` on WhatsApp, then start asking ALS/MND questions.
+
+## Option 2: Run as a Meta WhatsApp Cloud API Agent
+
+1. Install dependencies (`uv sync`) and set the WhatsApp variables in `.env` (see `.env.example`):
+   - `WHATSAPP_ACCESS_TOKEN`
+   - `WHATSAPP_PHONE_NUMBER_ID`
+   - `WHATSAPP_VERIFY_TOKEN`
+
+2. Start the persistent FastAPI server (loads the embedding model once in memory):
+
+```powershell
+uvicorn conversation_service.whatsapp_webhook:app --host 0.0.0.0 --port 8000
+```
+
+3. Expose port `8000` over HTTPS using `ngrok` (or Cloudflare Tunnel):
+
+```powershell
+ngrok http 8000
+```
+
+4. In the Meta Developer Dashboard (**WhatsApp > Configuration**):
+   - Set **Callback URL** to `https://<your-ngrok-domain>/webhook`
+   - Set **Verify token** to your `WHATSAPP_VERIFY_TOKEN`
+   - Subscribe to the **`messages`** webhook field.
+
+5. **Testing from different numbers / locations**:
+   - In **WhatsApp > API Setup**, add your own and your senior's phone numbers (from any country/location) to the **To** recipient list (up to 5 test numbers in development mode).
+   - Each phone number automatically gets its own persistent `session_id` in SQLite.
