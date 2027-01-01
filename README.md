@@ -4,6 +4,17 @@ A retrieval-augmented assistant for questions about Amyotrophic Lateral Sclerosi
 
 > **Before you begin:** Python 3.13 or newer, API credentials for Groq and Pinecone, and a Pinecone index are required. Green-API and ngrok are additionally required for the WhatsApp demo.
 
+## Step 1: Download the project
+
+Open PowerShell (or a terminal with Git installed) and clone the repository:
+
+```powershell
+git clone https://github.com/rehan132334/watsapp_rag.git
+cd watsapp_rag
+```
+
+Run the remaining setup commands from this `watsapp_rag` project directory.
+
 ## Architecture
 
 ```mermaid
@@ -57,7 +68,7 @@ flowchart TD
 
 Conversation and cache data are stored under `conversation_service/data/`; observability events are stored in `conversation_service/data/observability.sqlite3`. These local files are not part of the source checkout.
 
-## Requirements and credentials
+## Step 2: Configure credentials and Pinecone
 
 The project requires Python 3.13 or later (`.python-version` currently selects 3.13). Before running the assistant:
 
@@ -80,7 +91,7 @@ GREENAPI_API_TOKEN_INSTANCE=your_api_token_instance
 
 Do not commit `.env` or share API tokens publicly. `.env` is ignored by Git; share it with collaborators privately and securely.
 
-## Install dependencies
+## Step 3: Install dependencies
 
 Choose **one** installation method.
 
@@ -119,7 +130,7 @@ If PowerShell prevents environment activation, call the virtual environment's Py
 
 On macOS/Linux, create and activate the environment with `python3.13 -m venv .venv` and `source .venv/bin/activate`, then use the same `python -m pip install` command.
 
-## Prepare the knowledge base
+## Step 4: Prepare the knowledge base
 
 The PDFs in `documents/` must be indexed before document-backed answers can be returned. From the repository root, run:
 
@@ -143,7 +154,7 @@ uv run python -m conversation_service.main --download-model
 
 With pip, use `python -m conversation_service.main --download-model`.
 
-## Run from the CLI
+## Step 5: Run from the CLI
 
 Start interactive chat; type `exit` or `quit` to end the session:
 
@@ -171,7 +182,7 @@ uv run python -m conversation_service.main --server --host 127.0.0.1 --port 8000
 
 That optional service listens on port **8000**, with `GET /health` and `POST /ask`. The WhatsApp instructions below use the FastAPI app on **8001** instead.
 
-## Run the WhatsApp demo with Green-API
+## Step 6: Run the WhatsApp demo with Green-API
 
 The FastAPI application runs on your computer. **ngrok** creates a public HTTPS tunnel to it so Green-API can deliver webhook events. Keep both the FastAPI terminal and the ngrok terminal open while testing.
 
